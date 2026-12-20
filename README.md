@@ -38,11 +38,11 @@ To update the contaminants FASTA file with new entries, follow these steps:
    ```bash
    uv run scripts/validate_and_format_fasta.py contaminants_notag_YYYY_NN.fasta
    ```
-   This script validates that all headers follow the UniProtKB format, checks for duplicate identifiers and non-ASCII characters, and reformats sequences to have line breaks after 60 characters. If errors are detected, fix them and re-run the script.
+   This script validates that all headers follow the UniProtKB format, checks for duplicate identifiers, non-ASCII header characters, and empty or invalid sequences, and reformats sequences to have line breaks after 60 characters. If errors are detected, fix them and re-run the script.
 
 3. **Generate the tagged version**: Once the notag file is validated, generate the version with contaminant tags by running:
    ```bash
-   uv run scripts/add_contam_tag_to_fasta.py contaminants_notag_YYYY_NN.fasta contaminants_YYYY_NN.fasta
+   uv run scripts/add_contam_tag_to_fasta.py contaminants_notag_YYYY_NN.fasta
    ```
 
 4. **Changelog**: Add the changes to the CHANGELOG.md file, under a new `## Pending release` section.

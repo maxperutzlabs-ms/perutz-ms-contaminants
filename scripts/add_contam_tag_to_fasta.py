@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#   "profasta==0.1.1",
+#   "profasta==0.2.0",
 # ]
 # ///
 
@@ -13,7 +13,7 @@ output is saved in a new FASTA file with the same name as the input file, but wi
 "_notag_" replaced by "_".
 
 Usage example:
-    `python add_contam_tag_to_fasta.py input_notag.fasta``
+    uv run scripts/add_contam_tag_to_fasta.py input_notag_2026_01.fasta
 """
 
 import sys
@@ -33,8 +33,9 @@ if __name__ == "__main__":
     contam_tag = "contam_"
 
     print(f"Reading FASTA file: '{fasta_path_input}'")
-    db = profasta.db.ProteinDatabase()
-    db.add_fasta(fasta_path_input, header_parser="uniprot_like")
+    db = profasta.db.ProteinDatabase.from_fasta(
+        fasta_path_input, header_parser="uniprot_like"
+    )
     for protein in db.values():
         new_id = contam_tag + protein.header_fields["identifier"]
         protein.header_fields["identifier"] = new_id
